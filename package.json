@@ -1,0 +1,13 @@
+{
+  "name": "speech-emotion-recognition",
+  "private": true,
+  "scripts": {
+    "dev:frontend": "npm --prefix app run dev",
+    "dev:backend": "python backend/app.py",
+    "install:frontend": "npm --prefix app install",
+    "build": "npm --prefix app run build",
+    "build:pages": "npm --prefix app run build && node scripts/sync-pages.mjs",
+    "lint": "npm --prefix app run lint",
+    "train:quick": "python backend/train.py --quick"
+  }
+}

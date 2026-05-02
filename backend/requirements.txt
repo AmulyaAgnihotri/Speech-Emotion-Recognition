@@ -1,0 +1,11 @@
+fastapi==0.109.0
+uvicorn==0.27.0
+python-multipart==0.0.6
+torch==2.8.0
+torchvision==0.23.0
+scikit-learn==1.7.2
+numpy==2.2.5
+scipy==1.16.0
+pillow==11.2.1
+matplotlib==3.10.3
+soundfile==0.13.1
