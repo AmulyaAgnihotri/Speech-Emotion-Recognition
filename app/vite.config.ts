@@ -4,7 +4,6 @@ import { defineConfig } from "vite"
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: process.env.VITE_BASE_URL || '/Speech-Emotion-Recognition/',
   plugins: [react()],
   server: {
     port: 3000,

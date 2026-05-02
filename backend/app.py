@@ -320,6 +320,7 @@ async def predict_live_audio(request: AudioBase64Request):
         raise HTTPException(status_code=500, detail=f"Processing error: {str(e)}")
 
 
+'''
 @app.get("/api/metrics")
 async def get_metrics():
     if model_metrics is None:
@@ -366,6 +367,7 @@ async def get_emotions():
             {"name": "neutral", "label": "Neutral", "color": "#A0A0A0", "icon": "meh"}
         ]
     }
+'''
 
 
 @app.get("/")
@@ -377,9 +379,7 @@ async def root():
         "endpoints": {
             "predict": "POST /api/predict (multipart/form-data with 'file')",
             "predict_live": "POST /api/predict-live (JSON with 'audio_base64')",
-            "metrics": "GET /api/metrics",
             "health": "GET /api/health",
-            "emotions": "GET /api/emotions"
         }
     }
 
@@ -387,18 +387,19 @@ async def root():
 if __name__ == "__main__":
     import uvicorn
 
-    rf_path = MODELS_DIR / 'rf_model.pkl'
-    cnn_path = MODELS_DIR / 'cnn_model.pt'
-
-    if not rf_path.exists() or not cnn_path.exists():
-        print("Models not found. Training new models...")
-        from train import train_all_models
-        train_all_models(
-            output_dir=str(MODELS_DIR),
-            n_samples=200,
-            cnn_epochs=25
-        )
-        load_models()
+    # Commented out automatic training on startup to optimize load time
+    # rf_path = MODELS_DIR / 'rf_model.pkl'
+    # cnn_path = MODELS_DIR / 'cnn_model.pt'
+    #
+    # if not rf_path.exists() or not cnn_path.exists():
+    #     print("Models not found. Training new models...")
+    #     from train import train_all_models
+    #     train_all_models(
+    #         output_dir=str(MODELS_DIR),
+    #         n_samples=200,
+    #         cnn_epochs=25
+    #     )
+    #     load_models()
 
     port = int(os.environ.get('PORT', 8000))
     uvicorn.run(app, host="0.0.0.0", port=port)

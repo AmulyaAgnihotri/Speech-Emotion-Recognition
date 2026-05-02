@@ -1,18 +1,13 @@
 import { useState, useCallback } from 'react';
 import type { PredictionResponse, MetricsResponse } from '@/types';
 
-// Determine the backend API URL. Uses Vercel environment variable in production, falls back to localhost for dev.
+// Determine the backend API URL. Uses environment variable in production, falls back to localhost for dev.
 const IS_LOCALHOST = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
-const IS_GITHUB_PAGES =
-  typeof window !== 'undefined' && window.location.hostname.toLowerCase().endsWith('github.io');
 const API_BASE = import.meta.env.VITE_API_URL?.trim() || (IS_LOCALHOST ? 'http://localhost:8000' : window.location.origin);
-const IS_STATIC_DEPLOYMENT = !import.meta.env.VITE_API_URL && IS_GITHUB_PAGES;
-const STATIC_DEPLOYMENT_MESSAGE =
-  'This GitHub Pages version is frontend-only. Live emotion prediction needs the Python backend deployed and VITE_API_URL pointed to it.';
 
 function getErrorMessage(error: unknown, fallback: string) {
   if (error instanceof TypeError && error.message === 'Failed to fetch') {
-    return 'Backend API is not reachable. Start the FastAPI server on port 8000 or deploy the backend and set VITE_API_URL to its URL.';
+    return 'Backend API is not reachable. Ensure the FastAPI server is running and VITE_API_URL is set correctly.';
   }
   return error instanceof Error ? error.message : fallback;
 }
@@ -33,10 +28,6 @@ export function useApi() {
     setLoading(true);
     setError(null);
     try {
-      if (IS_STATIC_DEPLOYMENT) {
-        throw new Error(STATIC_DEPLOYMENT_MESSAGE);
-      }
-
       const formData = new FormData();
       formData.append('file', file);
 
@@ -67,10 +58,6 @@ export function useApi() {
     setLoading(true);
     setError(null);
     try {
-      if (IS_STATIC_DEPLOYMENT) {
-        throw new Error(STATIC_DEPLOYMENT_MESSAGE);
-      }
-
       // Sends the base64 string as JSON instead of FormData
       const response = await fetch(`${API_BASE}/api/predict-live`, {
         method: 'POST',

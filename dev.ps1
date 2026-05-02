@@ -1,3 +1,4 @@
+<#
 # Development helper script for PowerShell
 
 param(
@@ -92,3 +93,4 @@ switch ($Command.ToLower()) {
         exit 1
     }
 }
+#>

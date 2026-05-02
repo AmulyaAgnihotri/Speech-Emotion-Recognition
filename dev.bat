@@ -1,3 +1,4 @@
+@goto :eof
 @echo off
 REM Development helper script for Windows
 
